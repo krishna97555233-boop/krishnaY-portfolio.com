@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krishna Yadav - Website Developer Portfolio (Complete)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* Custom Fonts aur Global Reset */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
+
+        :root {
+            --primary-color: #ff6600; /* Orange highlight */
+            --dark-bg: #1a1a1a;
+            --light-text: #f8f8f8;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --mobile-menu-bg: #fff; /* Mobile menu background */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f8f8f8;
+            color: var(--dark-bg);
+            line-height: 1.6;
+            overflow-x: hidden; 
+        }
+
+        /* --- NAVBAR STYLES --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: transparent;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--dark-bg);
+        }
+
+        /* Desktop Navigation Links */
+        .navbar nav a {
+            text-decoration: none;
+            color: var(--dark-bg);
+            font-weight: 600;
+            margin-left: 30px;
+            transition: color 0.3s;
+        }
+
+        .navbar nav a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hamburger Icon (initially hidden on desktop) */
+        .menu-toggle {
+            font-size: 24px;
+            cursor: pointer;
+            display: none; 
+            color: var(--dark-bg);
+        }
+
+        /* --- MOBILE SIDE MENU --- */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 300px; 
+            height: 100%;
+            background-color: var(--mobile-menu-bg);
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            
+            transform: translateX(100%);
+            transition: transform 0.4s ease-in-out;
+        }
+
+        .mobile-nav.open {
+            transform: translateX(0);
+        }
+
+        .mobile-nav a {
+            text-decoration: none;
+            color: var(--dark-bg);
+            font-size: 18px;
+            font-weight: 600;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+            transition: color 0.3s;
+        }
+
+        .mobile-nav a:last-child {
+            border-bottom: none;
+        }
+
+        .mobile-nav a:hover {
+            color: var(--primary-color);
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            font-size: 30px;
+            cursor: pointer;
+            color: var(--dark-bg);
+        }
+
+        /* --- HERO SECTION STYLES --- */
+        .hero-section {
+            position: relative;
+            overflow: hidden;
+            padding-bottom: 50px;
+        }
+
+        .hero-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 50px 8%;
+            position: relative; 
+        }
+
+        .text-content {
+            max-width: 55%;
+            position: relative;
+            z-index: 2; 
+        }
+
+        .hello-tag {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            background-color: #fff;
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .text-content h1 {
+            font-size: 70px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .highlight {
+            color: var(--primary-color);
+        }
+
+        .stats {
+            position: absolute; 
+            top: 150px; 
+            right: 15%; 
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            text-align: right;
+            z-index: 3; 
+        }
+
+        .rating {
+            margin-bottom: 5px;
+        }
+
+        .rating i {
+            color: #ffc107;
+            font-size: 18px;
+        }
+        
+        .years {
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 1.2;
+            color: #555;
+            margin-top: 5px; 
+        }
+
+        .years::before {
+            content: "3.5 Years";
+            display: block;
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--dark-bg);
+            margin-bottom: 5px;
+            line-height: 1;
+        }
+        
+        /* Description ki positioning theek ki gayi hai */
+        .description {
+            position: absolute; 
+            top: 250px; 
+            left: 8%; 
+            max-width: 250px; 
+            font-weight: 400;
+            font-size: 14px;
+            color: #555;
+            z-index: 3; 
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            position: relative; 
+            z-index: 2;
+        }
+
+        .btn {
+            text-decoration: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .portfolio {
+            background-color: var(--primary-color);
+            color: var(--light-text);
+        }
+
+        .portfolio:hover {
+            background-color: #e65c00;
+        }
+
+        .portfolio i {
+            margin-left: 8px;
+        }
+
+        .hire-me {
+            background-color: #fff;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .hire-me:hover {
+            background-color: var(--primary-color);
+            color: var(--light-text);
+        }
+
+        .image-content {
+            position: relative;
+            width: 45%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1; 
+        }
+
+        .orange-circle {
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            background-color: #ff8c00;
+            border-radius: 50%;
+            z-index: 1; 
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .profile-img {
+            width: 70%;
+            max-width: 400px;
+            height: auto;
+            /* circular image ke liye */
+            border-radius: 400px; 
+            object-fit: cover;
+            position: relative;
+            z-index: 5; 
+            transform: translateY(-20px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .decorative-lines {
+            position: absolute;
+            top: 150px;
+            left: -20px;
+            width: 40px;
+            height: 20px;
+            border-left: 3px solid var(--primary-color);
+            border-bottom: 3px solid var(--primary-color);
+            transform: rotate(45deg);
+            opacity: 0.7;
+            z-index: 2;
+        }
+
+        /* --- SERVICES & PROGRAMMING LOGOS STYLES --- */
+        .services-section {
+            background-color: var(--dark-bg);
+            color: var(--light-text);
+            padding: 80px 8%;
+            /* Clipping path ko thoda adjust kiya gaya hai taaki naya section bhi aaram se fit ho jaaye */
+            clip-path: polygon(0 5%, 100% 0, 100% 100%, 0% 100%); 
+            margin-top: -100px;
+            position: relative;
+            z-index: 4; 
+        }
+
+        .services-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 50px;
+        }
+
+        .services-header h2 {
+            font-size: 40px;
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+
+        .services-header p {
+            max-width: 50%;
+            font-size: 16px;
+            color: #aaa;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            padding-bottom: 50px; /* Neeche space diya naye section ke liye */
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+            transition: transform 0.3s, box-shadow 0.3s;
+            min-height: 200px;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .service-card h3 {
+            font-size: 24px;
+            margin-top: 15px;
+            color: var(--primary-color);
+        }
+
+        .service-card p {
+            color: #ccc;
+            font-size: 14px;
+        }
+        
+        /* New styles for Programming Logos/Leagues */
+        .tech-logos {
+            padding-top: 60px;
+            text-align: center;
+        }
+
+        .tech-logos h3 {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--light-text);
+            margin-bottom: 30px;
+        }
+
+        .tech-icons {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap; 
+        }
+
+        .tech-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease-in-out;
+            cursor: pointer;
+        }
+
+        .tech-item i {
+            font-size: 40px;
+            color: var(--primary-color);
+        }
+
+        .tech-item p {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--light-text);
+            margin-top: 8px;
+        }
+
+        /* Animation on Hover */
+        .tech-item:hover {
+            transform: scale(1.15); /* Zoom in animation */
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 20px var(--primary-color); /* Glow effect */
+        }
+        /* --- END OF PROGRAMMING LOGOS STYLES --- */
+
+
+        /* --- PROJECTS SECTION STYLES --- */
+        .projects-section {
+            padding: 80px 8%;
+            background-color: #fff; 
+            text-align: center;
+        }
+
+        .projects-section h2 {
+            font-size: 40px;
+            font-weight: 800;
+            margin-bottom: 50px;
+            color: var(--dark-bg);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .project-card {
+            background-color: #f0f0f0;
+            border-radius: 10px;
+            padding: 30px;
+            min-height: 250px;
+            text-align: left;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary-color);
+        }
+
+        .project-card h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: var(--dark-bg);
+        }
+
+        .project-card p {
+            font-size: 14px;
+            color: #555;
+        }
+
+        /* --- CONTACT SECTION --- */
+        .contact-section {
+            padding: 80px 8%;
+            background-color: #f8f8f8;
+            text-align: center;
+            z-index: 1; 
+            position: relative;
+        }
+
+        .contact-section h2 {
+            font-size: 40px;
+            font-weight: 800;
+            margin-bottom: 40px;
+            color: var(--dark-bg);
+        }
+
+        #contactForm {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        #contactForm input,
+        #contactForm textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #8e8a8a;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        #contactForm input:focus,
+        #contactForm textarea:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        .submit-btn {
+            background-color: var(--primary-color);
+            color: var(--light-text);
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            padding: 15px 30px;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            background-color: #e65c00;
+        }
+
+        .form-message {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        /* --- RESPONSIVE ADJUSTMENTS --- */
+        @media (max-width: 1024px) {
+            .navbar nav {
+                display: none;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+                padding: 30px 5%;
+                align-items: center; 
+            }
+            .text-content, .image-content {
+                max-width: 100%;
+                width: 100%;
+            }
+            .text-content h1 {
+                font-size: 50px;
+            }
+            
+            .stats {
+                position: static; 
+                flex-direction: row;
+                justify-content: center;
+                align-items: center;
+                margin: 20px auto;
+                gap: 30px;
+                width: auto;
+                text-align: center;
+            }
+            .years::before {
+                text-align: center;
+                font-size: 30px;
+            }
+            .description {
+                position: static; 
+                max-width: 90%; 
+                margin: 20px auto; 
+                padding: 0;
+            }
+            
+            .buttons {
+                justify-content: center;
+            }
+            .profile-img {
+                width: 70%;
+                margin-top: 50px;
+            }
+            .orange-circle {
+                width: 350px;
+                height: 350px;
+            }
+            .services-grid, .projects-grid { 
+                grid-template-columns: 1fr;
+            }
+            .services-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .services-header p {
+                max-width: 100%;
+                margin-top: 15px;
+            }
+
+            .tech-icons { /* Tech icons mobile view me thoda chota */
+                gap: 20px;
+            }
+            .tech-item {
+                width: 80px;
+                height: 80px;
+            }
+            .tech-item i {
+                font-size: 30px;
+            }
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.container {
+            width: 80%;
+            margin: 20px auto;
+            background-color: #fff;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+        .header {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        .header h1 {
+            color: #ff6600;
+            margin: 0;
+            font-size: 2.5em;
+        }
+        .contact-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .contact-info i {
+            color: #ff6600;
+            margin-right: 15px;
+            font-size: 1.2em;
+        }
+        .social-connect {
+            margin-top: 30px;
+        }
+        .social-connect h2 {
+            font-size: 1.5em;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        .social-icons a {
+            color: #002b57;
+            font-size: 2em;
+            margin-right: 20px;
+            text-decoration: none;
+        }
+        .social-icons a:hover {
+            color: #e65c00;
+        }
+        .project-section {
+            margin-top: 40px;
+            border-top: 1px solid #eee;
+            padding-top: 30px;
+        }
+        .project-section h2 {
+            color: #1d1007;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .project-card {
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            position: relative; /* For the small project photo */
+        }
+        .project-card h3 {
+            color: #ff6600;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+        .project-card p {
+            line-height: 1.6;
+        }
+        .project-card .project-photo-small {
+            width: 80px; /* Small photo size */
+            height: 80px;
+            object-fit: cover;
+            border-radius: 50%; /* Circular photo */
+            margin-right: 20px;
+            border: 2px solid #ff6600;
+            flex-shrink: 0; /* Prevent shrinking */
+        }
+        .bottom-image {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        .bottom-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+
+
+
+
+a {
+             /* टेक्स्ट का रंग */
+  text-decoration: none;     /* underline हटाएगा */
+}
+
+
+
+
+
+
+
+
+
+
+    </style>
+</head>
+<body>
+
+    <div class="mobile-nav" id="mobileMenu">
+        <i class="fas fa-times close-btn" onclick="closeMenu()"></i>
+        <a href="#home" onclick="closeMenu()">Home</a>
+        <a href="#about" onclick="closeMenu()">About</a>
+        <a href="#service" onclick="closeMenu()">Service</a>
+        <a href="#resume" onclick="closeMenu()">Resume</a>
+        <a href="#project" onclick="closeMenu()">Project</a>
+        <a href="#contact" onclick="closeMenu()">Contact</a>
+    </div>
+
+    <section class="hero-section" id="home">
+        <header class="navbar">
+            <div class="logo">DEVELOPER KRISHNA</div>
+            <nav>
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#service">Service</a>
+                <a href="#resume">Resume</a>
+                <a href="#project">Project</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <div class="menu-toggle" onclick="openMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </header>
+
+        <div class="hero-content">
+            <div class="text-content">
+                <p class="hello-tag">Hello!</p>
+                <h1>I'm <span class="highlight">Krishna Yadav,</span><br>Website Developer</h1>
+                
+                <div class="buttons">
+                    <a href="#" class="btn portfolio">Portfolio <i class="fas fa-arrow-right"></i></a>
+                    <a href="https://wa.me/919826482164" class="btn hire-me" target="_blank">Hire Me</a>
+                </div>
+                <div class="decorative-lines"></div>
+            </div>
+
+            <div class="stats">
+                <div class="rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="years">Experience</p>
+            </div>
+
+            <p class="description"></p>
+            
+            <div class="image-content">
+                <img src="krishna-yadav-profile.jpg" alt="Krishna Yadav" class="profile-img">
+                <div class="orange-circle"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services-section" id="service">
+        <div class="services-header">
+            <h2>Our Services</h2>
+            <p>“Turning ideas into code! I build stunning websites, interactive web apps, and creative projects that are fully responsive and user-friendly. From designing clean interfaces to writing smart scripts, I make sure your digital presence stands out.”</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon"></div>
+                <h3>UI/UX Design</h3>
+                <p>“I design user interfaces that are not only visually attractive but also easy to navigate. My focus is on creating smooth user experiences, ensuring every interaction feels natural and engaging.”</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"></div>
+                <h3>Website Development</h3>
+                <p>High-performance and scalable web solutions.<br>
+<br>
+By Using - <br>
+html , CSS, javascript , react.js , node.js ,Express.js , MongoDB
+
+                </p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"></div>
+                <h3>SEO & Marketing</h3>
+                <p>Boost your website's visibility and reach.</p>
+            </div>
+        </div>
+
+        <div class="tech-logos">
+            <h3>Top Programming Technologies</h3>
+            <div class="tech-icons">
+                <div class="tech-item" title="HTML5">
+                    <i class="fab fa-html5"></i>
+                    <p>HTML5</p>
+                </div>
+                <div class="tech-item" title="CSS3">
+                    <i class="fab fa-css3-alt"></i>
+                    <p>CSS3</p>
+                </div>
+                <div class="tech-item" title="JavaScript">
+                    <i class="fab fa-js-square"></i>
+                    <p>JavaScript</p>
+                </div>
+                <div class="tech-item" title="React">
+                    <i class="fab fa-react"></i>
+                    <p>React</p>
+                </div>
+                <div class="tech-item" title="Node.js">
+                    <i class="fab fa-node-js"></i>
+                    <p>Node.js</p>
+                </div>
+            </div>
+        </div>
+        </section>
+
+    <section class="projects-section" id="project">
+        <h2>My Projects</h2>
+        <!----<div class="projects-grid">
+            <div class="project-card">
+                <h3>FOOD WEBSITE</h3>
+                
+
+
+            </div>
+            <div class="project-card">
+                <h3>Project Title 2</h3>
+                <p>Details about the second project, focusing on the technologies used and client goals.</p>
+            </div>
+            <div class="project-card">
+                <h3>Project Title 3</h3>
+                <p>The third project highlights responsive design and high performance loading speed.</p>
+            </div>
+            <div class="project-card">
+                <h3>Project Title 4</h3>
+                <p>This project involved complex backend development and database integration.</p>
+            </div>
+            <div class="project-card">
+                <h3>Project Title 5</h3>
+                <p>A mobile-first approach was used for this project, ensuring a perfect user experience.</p>
+            </div>
+            <div class="project-card">
+                <h3>Project Title 6</h3>
+                <p>Showcasing an e-commerce platform with secure payment gateway integration.</p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="contact-section" id="contact">
+        <h2>Get In Touch</h2>
+        <form id="contactForm">
+            <input type="text" id="name" placeholder="Your Name" required>
+            <input type="email" id="email" placeholder="Your Email" required>
+            <textarea id="message" placeholder="Your Message" rows="5" required></textarea>
+            <button type="submit" class="btn submit-btn">Send Message</button>
+        </form>
+        <div id="formMessage" class="form-message"></div>
+    </section>
+--->
+
+
+
+
+
+
+
+
+
+
+
+
+        <div class="project-section" >
+           
+           <a href=" https://krishna97555233-boop.github.io/khanapina/">
+
+
+          <div class="project-card">
+                <img src="FOOD.png" alt="Project 1 Photo" class="project-photo-small">
+                <div>
+                    <h3>FOOD WEBSITE</h3>
+                    <p>A responsive and interactive food platform showcasing recipes, trending dishes, and culinary inspiration.<br> Designed with smooth navigation and engaging visuals for an enjoyable user experience.</p>
+                   <br>
+                    <p><strong>Technologies:</strong> HTML, CSS, JavaScript, Node.js, Express.js</p>
+                </div>
+            </div></a>
+
+            <div class="project-card">
+               <a href=" https://krishna97555233-boop.github.io/salon/">
+                <img src="seal.png" alt="Project 2 Photo" class="project-photo-small">
+                <div>
+                    <h3>SEALOON WEBSITE</h3>
+                    <p>A stylish website showcasing beauty and salon services with booking features.<br> Optimized for user engagement and smooth online appointments.</p>
+                    <br>
+                    <p><strong>Technologies:</strong> React, Node.js, MongoDB</p>
+                </div>
+            </div></a>
+
+            <div class="project-card"> <a href="https://krishna97555233-boop.github.io/kapdalatta/">
+                <img src="CLOTHS.png" alt="Project 3 Photo" class="project-photo-small">
+                <div>
+                    <h3>CLOTHS WEBSITE</h3>
+                  
+                  <p>A modern e-commerce website featuring trendy clothing collections with smart cart functionality.<br> Built to provide a seamless shopping experience across all devices.</p>
+                  <br>
+                  <p><strong>Technologies:</strong> Python, Django, PostgreSQL</p>
+                </div>
+
+ 
+        </div></a>
+ <div class="project-card">
+ <a href=" https://krishna97555233-boop.github.io/caoching.com/">
+
+                <img src="COACHING.png" alt="Project 3 Photo" class="project-photo-small">
+                <div>
+                    <h3>COACHING WEBSITE</h3>
+                  
+                  <p>An educational platform offering courses, tutorials, and study resources with intuitive navigation. Focused on delivering a user-friendly learning experience.</p>
+                   <br>
+                  <p><strong>Technologies:</strong> Python, Django, PostgreSQL</p>
+                </div>
+
+            </div>
+        </a>
+
+<div class="project-card">
+     <a href="https://rajivpandit12.github.io/KEXPRESS.com/"> 
+                <img src="productde.png" alt="Project 3 Photo" class="project-photo-small">
+                <div>
+                    <h3>PRODUCT DELIVERY WEBSITE</h3>
+                  
+                  <p>A dynamic product delivery website with smart cart and real-time order updates.<br> Designed for quick, easy, and reliable online shopping.</p>
+                    <br>
+                  <p><strong>Technologies:</strong> Python, Django, PostgreSQL</p>
+                </div>
+
+            </div>
+       
+        </a>
+
+
+
+
+    <section class="contact-section" id="contact">
+    
+        <h2>Get In Touch</h2>
+        <form id="contactForm">
+            <input type="text" id="name" placeholder="Your Name" required>
+            <input type="email" id="email" placeholder="Your Email" required>
+            <textarea id="message" placeholder="Your Message" rows="5" required></textarea>
+            <button type="submit" class="btn submit-btn">Send Message</button>
+        </form>
+        <div id="formMessage" class="form-message"></div>
+    </section>
+
+
+
+
+
+    <div class="social-connect">
+            <h2>Connect Socially</h2>
+            <div class="social-icons">
+                <a href="#" target="_blank"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/krishna97555233-boop" target="_blank"><i class="fab fa-github"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+                 <a href="https://www.instagram.com/web_developer_krishna?utm_source=ig_web_button_share_sheet&igsh=czk4eDdmeGhsN3cz" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+
+
+
+
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <script>
+        // --- MOBILE MENU FUNCTIONALITY ---
+        function openMenu() {
+            document.getElementById("mobileMenu").classList.add("open");
+        }
+
+        function closeMenu() {
+            document.getElementById("mobileMenu").classList.remove("open");
+        }
+
+        // --- CONTACT FORM (Mailto Functionality) ---
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault(); 
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            const formMessage = document.getElementById('formMessage');
+;
+            // Encode the values for use in the mailto link
+            const subject = encodeURIComponent(`Portfolio Message from ${name}`);
+            const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
+            const recipientEmail = "krishna97555233@gmail.com";
+
+            // Create the mailto link
+            const mailtoLink = `mailto:${recipientEmail}?subject=${subject}&body=${body}`;
+
+            // Open the user's default email client
+            window.location.href = mailtoLink;
+
+            // Display success message and reset the form
+            formMessage.style.color = 'green';
+            formMessage.innerHTML = '✅ Your email client is opening. Please send the message.';
+            
+            setTimeout(() => {
+                formMessage.innerHTML = '';
+                document.getElementById('contactForm').reset();
+            }, 5000);
+        });
+
+        // Navigation smooth scrolling aur mobile menu close karna
+        document.querySelectorAll('.navbar a[href^="#"], .mobile-nav a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                if (window.innerWidth <= 1024) {
+                    closeMenu();
+                }
+
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
